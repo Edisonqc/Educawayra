@@ -1,0 +1,227 @@
+/* HEADER MODERNO - ALTURA FIJA */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+    height: 80px; /* ALTURA FIJA DEL HEADER */
+    display: flex;
+    align-items: center;
+}
+
+.header.scrolled {
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+    height: 70px; /* Un poco más pequeño al hacer scroll */
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem; /* Quitamos padding vertical */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%; /* Ocupa toda la altura del header */
+}
+
+/* Logo Container - SOLO IMAGEN */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    height: 100%; /* Ocupa toda la altura del navbar */
+}
+
+.logo-image {
+    width: 180px;   /* CAMBIA ESTE TAMAÑO */
+    height: 180px;  /* CAMBIA ESTE TAMAÑO */
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+    filter: brightness(0) invert(1);
+}
+
+/* Efecto hover en el logo */
+.logo:hover .logo-image {
+    transform: scale(1.1) rotate(5deg);
+    filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+/* ELIMINAR todo el texto del logo */
+.logo-text {
+    display: none;
+}
+
+/* Navigation Menu */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    height: 100%; /* Ocupa toda la altura */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-menu a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.nav-menu a.active {
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Botón WhatsApp en header */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%; /* Ocupa toda la altura */
+}
+
+.header-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--primary);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.header-whatsapp:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Menu Toggle */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .header {
+        height: 70px; /* Altura fija en mobile */
+    }
+    
+    .navbar {
+        padding: 0 1rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        height: auto; /* Altura automática en menú desplegable */
+    }
+
+    .nav-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-menu a {
+        width: 100%;
+        text-align: center;
+        padding: 1rem;
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+        color: white;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .header-whatsapp {
+        display: none;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+        background: white;
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+        background: white;
+    }
+    
+    .logo-image {
+        width: 50px;   /* Tamaño para mobile */
+        height: 50px;
+    }
+}
+
+/* Mobile muy pequeño */
+@media (max-width: 480px) {
+    .logo-image {
+        width: 45px;   /* Un poco más pequeño */
+        height: 45px;
+    }
+}

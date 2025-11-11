@@ -1,0 +1,114 @@
+.idiomas-main {
+    padding: var(--space-3xl) 0;
+}
+
+.idiomas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--space-xl);
+}
+
+.idioma-card-full {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.idioma-card-full:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+}
+
+.idioma-header {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.idioma-flag-large {
+    font-size: 6rem;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+}
+
+.idioma-content {
+    padding: var(--space-xl);
+}
+
+.idioma-content h3 {
+    font-size: 2rem;
+    margin-bottom: var(--space-sm);
+    color: var(--text-dark);
+}
+
+.idioma-content > p {
+    color: var(--text-gray);
+    margin-bottom: var(--space-lg);
+    font-size: 1.125rem;
+}
+
+.idioma-details {
+    margin-bottom: var(--space-lg);
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) 0;
+    color: var(--text-gray);
+}
+
+.detail-icon {
+    font-size: 1.25rem;
+}
+
+/* WhatsApp CTA */
+.whatsapp-cta {
+    padding: var(--space-3xl) 0;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: white;
+}
+
+.cta-box {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.cta-box h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-md);
+}
+
+.cta-box p {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-xl);
+    opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+    .idiomas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Iconos para página Idiomas */
+.idioma-flag-large {
+    font-size: 6rem;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.detail-icon {
+    font-size: 1.25rem;
+    color: var(--primary);
+    width: 20px;
+    text-align: center;
+}
+
+

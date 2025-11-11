@@ -1,0 +1,111 @@
+.contact-section {
+    padding: var(--space-3xl) 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-3xl);
+}
+
+.contact-info h2 {
+    font-size: 2rem;
+    margin-bottom: var(--space-md);
+}
+
+.contact-info > p {
+    color: var(--text-gray);
+    margin-bottom: var(--space-xl);
+}
+
+.contact-methods {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.contact-method {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.method-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+}
+
+.contact-method h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-sm);
+}
+
+.contact-method p {
+    color: var(--text-gray);
+    margin-bottom: var(--space-md);
+}
+
+/* Contact Form */
+.contact-form-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-3xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-form-box h2 {
+    font-size: 2rem;
+    margin-bottom: var(--space-xl);
+}
+
+.form-group {
+    margin-bottom: var(--space-lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--space-sm);
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid rgba(99, 102, 241, 0.2);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+@media (max-width: 968px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Iconos para página Contacto */
+.method-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+    color: var(--primary);
+}
